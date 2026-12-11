@@ -95,6 +95,20 @@ Do not reference `mscorlib.dll` or `System*.dll` from `Managed\` — they collid
 - The game reads the keyboard in `PlayerHand.Update` and `CameraMover.Update`, so a GUI text field must consume the keys or the puzzle will react while you type.
 - Save files (`Jgsw\Jgsw\Save\slot*.puzz`) are a `BinaryWriter` layout: per piece `netId / prefab / owner / 4 components`, where the `Piece` component holds the image path, the grid coordinate, edge shapes and sizes. That layout is documented in the project's `solve.py`, which is a separate save-file tool and not part of this plugin.
 
+## Bonus: the `.puzz` save tools (`tools/`)
+
+Before the plugin existed we went at the save file directly. These are standalone Python scripts, **not** loaded by the game:
+
+| File | What it does |
+|---|---|
+| `tools/puzz.py` | read / write `Save\slot*.puzz` (`netId / prefab / owner / 4 components` per piece) |
+| `tools/solve.py` | write a 100 %-solved save for a slot |
+| `tools/solve_almost.py` | write a save with exactly **one** piece left — the game only unlocks the achievement on the frame the progress crosses 1.0, so this lets a human drag the last piece |
+| `tools/install.py` | copy a save in and back it up first (`backup-YYYYMMDD\installed\`) |
+| `docs/puzz-format.md` | the binary layout, in one page |
+
+Caveat: writing a solved save **does not** award the 100 % achievement by itself, and don't run these against someone else's save folder. Back up `Jgsw\Jgsw\Save\` first.
+
 ## License
 
 MIT — see `LICENSE`.
