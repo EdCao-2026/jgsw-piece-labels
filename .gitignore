@@ -1,0 +1,19 @@
+# build output
+dist/
+bin/
+obj/
+
+# editor / IDE
+.vs/
+*.user
+*.suo
+
+# game files never belong in the repo
+Jgsw_Data/
+BepInEx*/
+winhttp.dll
+doorstop_config.ini
+
+# local scratch
+*.log
+*.tmp
